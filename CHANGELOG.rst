@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_query
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.1.1 (2025-10-13)
+------------------
 * Fix ament_auto warning about headers install destination
 * set default plugins to none
 * updated README
