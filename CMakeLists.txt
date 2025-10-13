@@ -97,4 +97,4 @@ foreach(QUERY_PATH ${QUERIES})
 endforeach()
 ament_index_register_resource("pal_configuration.remap_manager" CONTENT config/00-query.yml)
 
-ament_auto_package(INSTALL_TO_SHARE config queries)
+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR INSTALL_TO_SHARE config queries)
