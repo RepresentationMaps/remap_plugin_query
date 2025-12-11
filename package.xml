@@ -14,8 +14,8 @@
   
   <depend>ament_index_cpp</depend>
   <depend>kb_msgs</depend>
+  <depend>libpcl-common</depend>
   <depend>nlohmann-json-dev</depend>
-  <depend>pcl_ros</depend>
   <depend>pluginlib</depend>
   <depend>rclcpp</depend>
   <depend>remap_map_handler</depend>

@@ -37,7 +37,6 @@ $<INSTALL_INTERFACE:include>)
 ament_target_dependencies(
   remap_plugin_query
   kb_msgs
-  pcl_ros
   pluginlib
   rclcpp
   remap_map_handler
