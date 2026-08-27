@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_query
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.1.2 (2026-08-27)
+------------------
 * compat lyrical
 * removed pcl_ros dependency
 * Contributors: Lorenzo Ferrini, Séverin Lemaignan
