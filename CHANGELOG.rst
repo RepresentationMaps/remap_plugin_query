@@ -2,6 +2,12 @@
 Changelog for package remap_plugin_query
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* compat lyrical
+* removed pcl_ros dependency
+* Contributors: Lorenzo Ferrini, Séverin Lemaignan
+
 0.1.1 (2025-10-13)
 ------------------
 * Fix ament_auto warning about headers install destination
