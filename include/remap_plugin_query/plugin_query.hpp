@@ -17,8 +17,8 @@
 
 #include <pcl/common/centroid.h>
 
-#include <tf2_ros/transform_broadcaster.h>
-#include <tf2_ros/static_transform_broadcaster.h>
+#include <tf2_ros/transform_broadcaster.hpp>
+#include <tf2_ros/static_transform_broadcaster.hpp>
 
 #include <map>
 #include <memory>
