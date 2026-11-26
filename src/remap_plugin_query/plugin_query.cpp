@@ -160,8 +160,14 @@ std::shared_ptr<kb_msgs::srv::Query::Response> PluginQuery::performQuery(
             pcl::PointCloud<pcl::PointXYZI> cloud;
             spatial_query_results[elem.key()] = cloud;
           }
+          // KnowledgeCore may print terms of its default namespace with the
+          // "oro:" prefix; the map knows the bare entity names.
+          std::string entity = elem.value();
+          if (entity.rfind("oro:", 0) == 0) {
+            entity = entity.substr(4);
+          }
           semantic_map_->getEntity(
-            elem.value(), *regions_register_,
+            entity, *regions_register_,
             spatial_query_results[elem.key()]);
         }
       }

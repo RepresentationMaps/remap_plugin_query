@@ -10,7 +10,14 @@ ament_auto_find_build_dependencies()
 ament_auto_add_library(${PROJECT_NAME} SHARED
 src/remap_plugin_query/plugin_query.cpp)
 
-target_link_libraries(${PROJECT_NAME})
+# yaml-cpp >= 0.8 only exports a CMake target, which ament_auto does not
+# link: without it the plugin fails to dlopen (undefined YAML symbols) and
+# takes remap_manager down when loaded.
+if(TARGET yaml-cpp::yaml-cpp)
+  target_link_libraries(${PROJECT_NAME} yaml-cpp::yaml-cpp)
+else()
+  target_link_libraries(${PROJECT_NAME} yaml-cpp)
+endif()
 
 pluginlib_export_plugin_description_file(remap_plugin_base plugins.xml)
 

@@ -116,13 +116,31 @@ struct Query
       addPublisher(variable);
     }
     sensor_msgs::msg::PointCloud2 cloud_msg;
-    pcl::toROSMsg(cloud, cloud_msg);
+    if (cloud.empty()) {
+      // The entities bound to `variable` have no voxels (e.g. an object the KB
+      // still lists but that the map dropped). pcl::toROSMsg indexes data[0]
+      // of the (empty) buffer for padded point types such as PointXYZI: with
+      // _GLIBCXX_ASSERTIONS that aborts the whole remap_manager. Publish a
+      // valid empty cloud instead (so displays clear), and no centroid.
+      pcl::PointCloud<pcl::PointXYZI> one;
+      one.push_back(pcl::PointXYZI());
+      pcl::toROSMsg(one, cloud_msg);
+      cloud_msg.data.clear();
+      cloud_msg.width = 0;
+      cloud_msg.row_step = 0;
+    } else {
+      pcl::toROSMsg(cloud, cloud_msg);
+    }
     cloud_msg.header.stamp = node_ptr_->get_clock()->now();
     cloud_msg.header.frame_id = frame_id;
     query_pubs_[variable]->publish(cloud_msg);
     if (publish_tf_) {
-      centroids_[variable] = Eigen::Vector4d::Zero();
-      pcl::compute3DCentroid(cloud, centroids_[variable]);
+      if (cloud.empty()) {
+        centroids_.erase(variable);
+      } else {
+        centroids_[variable] = Eigen::Vector4d::Zero();
+        pcl::compute3DCentroid(cloud, centroids_[variable]);
+      }
     }
   }
 };
