@@ -2,6 +2,23 @@
 Changelog for package remap_plugin_query
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* fix: abort on empty query results; oro: prefixed ids; yaml-cpp not linked
+  - An entity bound by a query but without voxels (an object the KB still
+  lists but the map dropped, or a name the map does not know) gave an empty
+  cloud, and pcl::toROSMsg indexes data[0] of the empty buffer for padded
+  point types: with _GLIBCXX_ASSERTIONS that aborts remap_manager
+  (vector::operator[] assertion). Publish a valid empty cloud instead, and
+  no centroid TF.
+  - KnowledgeCore may print terms of its default namespace as oro:<name>;
+  look entities up by their bare name.
+  - Link the yaml-cpp target explicitly: ament_auto does not link yaml-cpp
+  >= 0.8 (target-only), and the plugin then failed to dlopen (undefined
+  YAML symbols), taking remap_manager down.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Séverin Lemaignan
+
 0.1.2 (2026-08-27)
 ------------------
 * compat lyrical
