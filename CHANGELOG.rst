@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_query
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.2.0 (2026-11-27)
+------------------
 * fix: abort on empty query results; oro: prefixed ids; yaml-cpp not linked
   - An entity bound by a query but without voxels (an object the KB still
   lists but the map dropped, or a name the map does not know) gave an empty
